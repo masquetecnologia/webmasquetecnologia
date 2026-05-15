@@ -87,15 +87,64 @@
             text-decoration: none;
         }
 
-        .social-icon:hover {
-            transform: scale(1.1) translateX(5px);
-        }
+        .social-icon:hover { transform: scale(1.1) translateX(5px); }
 
         .bg-facebook { background-color: var(--facebook-blue); }
         .bg-instagram { background: var(--instagram-gradient); }
         .bg-tiktok { background-color: var(--tiktok-black); }
 
-        /* --- CHAT BOT INTELIGENTE --- */
+        /* --- CARRITO DE COMPRAS --- */
+        #cartPanel {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 350px;
+            height: 100vh;
+            background: white;
+            z-index: 2000;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        #cartPanel.open { right: 0; }
+
+        .cart-toggle-btn {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #db2777;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1002;
+            box-shadow: 0 4px 15px rgba(219, 39, 119, 0.4);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: white;
+            color: #db2777;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #db2777;
+        }
+
+        /* --- CHAT BOT --- */
         .chat-container {
             position: fixed;
             bottom: 30px;
@@ -116,95 +165,15 @@
             display: none;
             flex-direction: column;
             overflow: hidden;
-            animation: slideIn 0.3s ease-out;
         }
 
-        @keyframes slideIn {
-            from { transform: translateY(20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        .chat-header {
-            background: var(--whatsapp-dark);
-            color: white;
-            padding: 15px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .chat-header img {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: 2px solid white;
-            object-fit: cover;
-        }
-
-        .chat-body {
-            background: #e5ddd5;
-            padding: 15px;
-            flex: 1;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .msg {
-            max-width: 80%;
-            padding: 8px 12px;
-            font-size: 14px;
-            line-height: 1.4;
-            position: relative;
-        }
-
-        .msg-bot {
-            background: white;
-            align-self: flex-start;
-            border-radius: 0 15px 15px 15px;
-            color: #333;
-        }
-
-        .msg-user {
-            background: #dcf8c6;
-            align-self: flex-end;
-            border-radius: 15px 0 15px 15px;
-            color: #333;
-        }
-
-        .chat-footer {
-            padding: 10px;
-            background: #f0f0f0;
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .chat-input {
-            flex: 1;
-            padding: 10px 15px;
-            border-radius: 20px;
-            border: 1px solid #ddd;
-            outline: none;
-            font-size: 14px;
-        }
-
-        .chat-btn {
-            background: var(--whatsapp-green);
-            color: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            border: none;
-            transition: 0.2s;
-        }
-
-        .chat-btn:hover { transform: scale(1.1); }
+        .chat-header { background: var(--whatsapp-dark); color: white; padding: 15px; display: flex; align-items: center; gap: 12px; }
+        .chat-header img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid white; object-fit: cover; }
+        .chat-body { background: #e5ddd5; padding: 15px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        
+        .msg { max-width: 80%; padding: 8px 12px; font-size: 14px; line-height: 1.4; border-radius: 15px; }
+        .msg-bot { background: white; align-self: flex-start; border-radius: 0 15px 15px 15px; color: #333; }
+        .msg-user { background: #dcf8c6; align-self: flex-end; border-radius: 15px 0 15px 15px; color: #333; }
 
         .chat-toggle {
             width: 65px;
@@ -218,43 +187,6 @@
             font-size: 32px;
             box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
             cursor: pointer;
-            transition: 0.3s;
-            position: relative;
-        }
-
-        .notification-dot {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 18px;
-            height: 18px;
-            background: #ff3b3b;
-            border: 2px solid white;
-            border-radius: 50%;
-            animation: pulse-red 2s infinite;
-        }
-
-        @keyframes pulse-red {
-            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 59, 59, 0.7); }
-            70% { transform: scale(1.2); box-shadow: 0 0 0 10px rgba(255, 59, 59, 0); }
-            100% { transform: scale(1); }
-        }
-
-        .dot-flashing {
-            position: relative;
-            width: 6px;
-            height: 6px;
-            border-radius: 5px;
-            background-color: #999;
-            color: #999;
-            animation: dot-flashing 1s infinite linear alternate;
-            animation-delay: .5s;
-            display: inline-block;
-            margin-left: 15px;
-        }
-        @keyframes dot-flashing {
-            0% { background-color: #999; }
-            50%, 100% { background-color: #ebe6ff; }
         }
 
         section { scroll-margin-top: 100px; }
@@ -264,20 +196,42 @@
 
     <div class="bubble-container" id="bubbles"></div>
 
-    <!-- Redes Sociales Flotantes -->
-    <div class="social-sidebar">
-        <a href="https://facebook.com" target="_blank" class="social-icon bg-facebook" title="Facebook - Mas que Tecnología">
-            <i class="fab fa-facebook-f"></i>
-        </a>
-        <a href="https://instagram.com" target="_blank" class="social-icon bg-instagram" title="Instagram - Mas que Tecnología">
-            <i class="fab fa-instagram"></i>
-        </a>
-        <a href="https://tiktok.com" target="_blank" class="social-icon bg-tiktok" title="TikTok - Mas que Tecnología">
-            <i class="fab fa-tiktok"></i>
-        </a>
+    <!-- Botón Carrito Flotante -->
+    <div class="cart-toggle-btn" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <div id="cartCounter" class="cart-count">0</div>
     </div>
 
-    <!-- Chat Bot Inteligente -->
+    <!-- Panel Lateral Carrito -->
+    <div id="cartPanel">
+        <div class="p-6 bg-pink-600 text-white flex justify-between items-center">
+            <h3 class="text-xl font-bold">Mi Carrito ✨</h3>
+            <button onclick="toggleCart()" class="text-2xl">&times;</button>
+        </div>
+        <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-4">
+            <!-- Items se cargan aquí -->
+            <p class="text-center text-pink-300 mt-10">Tu carrito está vacío 🌸</p>
+        </div>
+        <div class="p-6 border-t bg-gray-50">
+            <div class="flex justify-between items-center mb-4 text-pink-900 font-bold text-xl">
+                <span>Total:</span>
+                <span id="cartTotal">Bs. 0</span>
+            </div>
+            <button onclick="sendOrder()" class="w-full bg-[#25D366] text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-[#128C7E] transition shadow-lg">
+                <i class="fab fa-whatsapp text-2xl"></i>
+                Enviar pedido a Estrella
+            </button>
+        </div>
+    </div>
+
+    <!-- Redes Sociales Flotantes -->
+    <div class="social-sidebar">
+        <a href="#" target="_blank" class="social-icon bg-facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" target="_blank" class="social-icon bg-instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" target="_blank" class="social-icon bg-tiktok"><i class="fab fa-tiktok"></i></a>
+    </div>
+
+    <!-- Chat Bot -->
     <div class="chat-container">
         <div class="chat-window" id="chatWindow">
             <div class="chat-header">
@@ -286,212 +240,243 @@
                     <h4 class="font-bold text-sm">Estrella ✨</h4>
                     <p class="text-xs opacity-80">Asistente Virtual</p>
                 </div>
-                <button onclick="toggleChat()" class="ml-auto text-white opacity-70 hover:opacity-100">
+                <button onclick="toggleChatWindow()" class="ml-auto text-white opacity-70">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
             <div class="chat-body" id="chatBody">
-                <div class="msg msg-bot">
-                    ¡Hola! Soy el asistente de Estrella. ¿Tienes alguna duda sobre nuestros productos tech? ✨
-                </div>
+                <div class="msg msg-bot">¡Hola! Soy Estrella ✨ ¿Te ayudo con algo de la tienda?</div>
             </div>
-            <div id="typingIndicator" class="px-4 py-1 flex items-center bg-[#e5ddd5]" style="display: none;">
-                <span class="text-xs text-gray-600 mr-2">Estrella está escribiendo</span>
-                <div class="dot-flashing"></div>
-            </div>
-            <div class="chat-footer">
-                <input type="text" id="userInput" class="chat-input" placeholder="Escribe tu mensaje..." onkeypress="if(event.key==='Enter') sendMessage()">
-                <button onclick="sendMessage()" class="chat-btn">
-                    <i class="fas fa-paper-plane"></i>
-                </button>
-                <button onclick="contactWhatsApp()" class="chat-btn" style="background-color: #128C7E;" title="Hablar con Estrella">
-                    <i class="fab fa-whatsapp"></i>
-                </button>
+            <div class="p-3 bg-gray-100 flex gap-2">
+                <input type="text" id="userInput" class="flex-1 px-4 py-2 rounded-full border outline-none" placeholder="Escribe aquí...">
+                <button onclick="sendMessageIA()" class="bg-pink-500 text-white w-10 h-10 rounded-full"><i class="fas fa-paper-plane"></i></button>
             </div>
         </div>
-        
-        <div class="chat-toggle" onclick="toggleChat()">
+        <div class="chat-toggle" onclick="toggleChatWindow()">
             <i class="fab fa-whatsapp"></i>
-            <div class="notification-dot" id="dot"></div>
         </div>
     </div>
 
     <!-- Navegación -->
     <nav class="sticky top-4 z-50 mx-4 lg:mx-auto max-w-6xl">
-        <div class="glass-card px-8 py-4 flex justify-between items-center shadow-xl shadow-pink-200/40">
-            <span class="text-xl md:text-2xl font-bold text-pink-600 uppercase">
-                MÁS QUE <span class="text-pink-400">TECNOLOGÍA</span>
-            </span>
+        <div class="glass-card px-8 py-4 flex justify-between items-center shadow-xl">
+            <span class="text-xl md:text-2xl font-bold text-pink-600">MÁS QUE <span class="text-pink-400">TECNOLOGÍA</span></span>
             <div class="hidden md:flex space-x-8 font-bold text-pink-500">
-                <a href="#inicio" class="hover:text-pink-700 transition">Inicio</a>
-                <a href="#productos" class="hover:text-pink-700 transition">Tienda</a>
-                <a href="#sobre-mi" class="hover:text-pink-700 transition">Sobre Mí</a>
+                <a href="#inicio">Inicio</a>
+                <a href="#productos">Tienda</a>
+                <a href="#sobre-mi">Sobre Mí</a>
             </div>
-            <button onclick="toggleChat()" class="bg-pink-300 text-white px-6 py-2 rounded-full font-bold shadow-md hover:scale-105 transition">
-                Chat Estrella
-            </button>
+            <button onclick="toggleCart()" class="bg-pink-300 text-white px-6 py-2 rounded-full font-bold">Carrito</button>
         </div>
     </nav>
 
     <!-- Inicio -->
-    <header id="inicio" class="max-w-7xl mx-auto px-6 py-20">
+    <header id="inicio" class="max-w-7xl mx-auto px-6 py-20 text-center lg:text-left">
         <div class="grid lg:grid-cols-2 gap-16 items-center">
-            <div class="space-y-6">
-                <h1 class="text-6xl font-bold text-pink-900 leading-tight">Accesorios que hacen brillar tu día</h1>
-                <p class="text-xl text-pink-700/80">Soy Estrella, y selecciono personalmente los mejores gadgets tech con el estilo que te encanta.</p>
-                <a href="#productos" class="inline-block bg-white text-pink-500 px-10 py-4 rounded-3xl font-bold shadow-lg hover:bg-pink-50 transition">Ver Tienda ✨</a>
+            <div>
+                <h1 class="text-6xl font-bold text-pink-900 leading-tight">Accesorios que brillan contigo ✨</h1>
+                <p class="text-xl text-pink-700/80 mt-6">Soy Estrella. Elige lo que más te guste y te lo envío por WhatsApp.</p>
+                <a href="#productos" class="mt-8 inline-block bg-white text-pink-500 px-10 py-4 rounded-3xl font-bold shadow-lg">Comprar ahora</a>
             </div>
-            <div class="relative">
-                <div class="glass-card p-4">
-                    <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&q=80&w=800" class="rounded-[2rem] w-full" alt="Tech setup aesthetic">
-                </div>
+            <div class="glass-card p-4">
+                <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&q=80&w=800" class="rounded-[2rem] w-full" alt="Tech setup">
             </div>
         </div>
     </header>
+
+    <!-- Productos -->
+    <section id="productos" class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-pink-900 mb-16 uppercase">Mis Favoritos</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Producto 1 -->
+                <div class="glass-card p-6 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&q=80&w=400" class="rounded-2xl h-60 object-cover mb-4" alt="Funda">
+                    <h3 class="font-bold text-xl text-pink-900">Funda Protectora</h3>
+                    <p class="text-pink-400 font-bold text-2xl mt-2">Bs. 90</p>
+                    <button onclick="addToCart('Funda Protectora', 90)" class="w-full mt-4 bg-pink-500 text-white py-3 rounded-xl font-bold hover:bg-pink-600 transition">Añadir al carrito 💖</button>
+                </div>
+                
+                <!-- Producto 2 -->
+                <div class="glass-card p-6 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1615526675159-e248c3021d3f?auto=format&fit=crop&q=80&w=400" class="rounded-2xl h-60 object-cover mb-4" alt="Cargador">
+                    <h3 class="font-bold text-xl text-pink-900">Cargador Rápido</h3>
+                    <p class="text-pink-400 font-bold text-2xl mt-2">Bs. 145</p>
+                    <button onclick="addToCart('Cargador Rápido', 145)" class="w-full mt-4 bg-pink-500 text-white py-3 rounded-xl font-bold hover:bg-pink-600 transition">Añadir al carrito 💖</button>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="glass-card p-6 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&q=80&w=400" class="rounded-2xl h-60 object-cover mb-4" alt="Audífonos">
+                    <h3 class="font-bold text-xl text-pink-900">Audífonos Pro</h3>
+                    <p class="text-pink-400 font-bold text-2xl mt-2">Bs. 210</p>
+                    <button onclick="addToCart('Audífonos Pro', 210)" class="w-full mt-4 bg-pink-500 text-white py-3 rounded-xl font-bold hover:bg-pink-600 transition">Añadir al carrito 💖</button>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Sobre Mí -->
     <section id="sobre-mi" class="py-20 bg-white/40">
         <div class="max-w-5xl mx-auto px-6">
             <div class="glass-card p-10 flex flex-col md:flex-row items-center gap-10">
-                <img src="https://lh3.googleusercontent.com/d/1hzuI__Nr154oS1XLw2AZmJntvLp18Dxp" class="w-64 h-64 rounded-[2rem] object-cover border-8 border-white shadow-xl" alt="Estrella">
-                <div class="space-y-4">
-                    <h2 class="text-4xl font-bold text-pink-900">Sobre mí</h2>
-                    <p class="text-pink-800 leading-relaxed italic">"Hola! Soy Estrella, fundadora de Más que Tecnología. Mi misión es traerte accesorios tecnológicos en Bolivia que sean funcionales y estéticamente hermosos."</p>
-                    <div class="flex gap-3">
-                        <span class="bg-pink-100 text-pink-600 px-4 py-1 rounded-full text-sm font-bold">Santa Cruz, Bolivia</span>
-                        <span class="bg-pink-100 text-pink-600 px-4 py-1 rounded-full text-sm font-bold">Aesthetic Tech</span>
-                    </div>
+                <img src="https://lh3.googleusercontent.com/d/1hzuI__Nr154oS1XLw2AZmJntvLp18Dxp" class="w-48 h-48 rounded-full object-cover border-4 border-pink-200 shadow-xl">
+                <div>
+                    <h2 class="text-4xl font-bold text-pink-900">Hola, soy Estrella ✨</h2>
+                    <p class="text-pink-800 mt-4 leading-relaxed italic">Fundadora de Más que Tecnología. Traigo los mejores accesorios tech a Bolivia con un estilo único y aesthetic.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Productos -->
-    <section id="productos" class="py-20">
-        <div class="max-w-7xl mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center text-pink-900 mb-16 uppercase">Favoritos de la Semana</h2>
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Tarjeta Producto -->
-                <div class="glass-card p-6 group">
-                    <div class="overflow-hidden rounded-2xl h-60 mb-4 bg-white">
-                        <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition" alt="Funda Aesthetic">
-                    </div>
-                    <h3 class="font-bold text-xl text-pink-900">Funda Protectora</h3>
-                    <p class="text-pink-400 font-bold text-2xl mt-2">Bs. 90</p>
-                    <button onclick="toggleChat()" class="w-full mt-4 bg-pink-300 text-white py-3 rounded-xl font-bold hover:bg-pink-400 transition">Preguntar por WhatsApp</button>
-                </div>
-                
-                <div class="glass-card p-6 group">
-                    <div class="overflow-hidden rounded-2xl h-60 mb-4 bg-white">
-                        <img src="https://images.unsplash.com/photo-1615526675159-e248c3021d3f?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition" alt="Cargador">
-                    </div>
-                    <h3 class="font-bold text-xl text-pink-900">Cargador Rápido</h3>
-                    <p class="text-pink-400 font-bold text-2xl mt-2">Bs. 145</p>
-                    <button onclick="toggleChat()" class="w-full mt-4 bg-pink-300 text-white py-3 rounded-xl font-bold hover:bg-pink-400 transition">Preguntar por WhatsApp</button>
-                </div>
-
-                <div class="glass-card p-6 group">
-                    <div class="overflow-hidden rounded-2xl h-60 mb-4 bg-white">
-                        <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition" alt="Audífonos">
-                    </div>
-                    <h3 class="font-bold text-xl text-pink-900">Audífonos Pro</h3>
-                    <p class="text-pink-400 font-bold text-2xl mt-2">Bs. 210</p>
-                    <button onclick="toggleChat()" class="w-full mt-4 bg-pink-300 text-white py-3 rounded-xl font-bold hover:bg-pink-400 transition">Preguntar por WhatsApp</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="py-10 text-center text-pink-400 font-bold">
-        MÁS QUE TECNOLOGÍA • ESTRELLA • 2026
-    </footer>
+    <footer class="py-10 text-center text-pink-300 font-bold">MÁS QUE TECNOLOGÍA • 2026</footer>
 
     <script>
-        const apiKey = ""; // API Key de Gemini
-        let chatHistory = [];
+        const apiKey = "";
+        let cart = [];
 
-        // Burbujas
-        function createBubbles() {
-            const container = document.getElementById('bubbles');
-            for (let i = 0; i < 20; i++) {
-                const b = document.createElement('div');
-                b.className = 'bubble';
-                const s = Math.random() * 80 + 20 + 'px';
-                b.style.width = b.style.height = s;
-                b.style.left = Math.random() * 100 + 'vw';
-                b.style.animationDuration = Math.random() * 10 + 5 + 's';
-                b.style.animationDelay = Math.random() * 10 + 's';
-                container.appendChild(b);
-            }
+        // --- LÓGICA DEL CARRITO ---
+        function toggleCart() {
+            document.getElementById('cartPanel').classList.toggle('open');
         }
 
-        // Lógica del Chat
-        function toggleChat() {
-            const win = document.getElementById('chatWindow');
-            const dot = document.getElementById('dot');
-            if (win.style.display === 'flex') {
-                win.style.display = 'none';
+        function addToCart(name, price) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.quantity++;
             } else {
-                win.style.display = 'flex';
-                dot.style.display = 'none';
+                cart.push({ name, price, quantity: 1 });
+            }
+            updateCartUI();
+            // Efecto visual de rebote
+            const btn = document.querySelector('.cart-toggle-btn');
+            btn.style.transform = 'scale(1.2)';
+            setTimeout(() => btn.style.transform = 'scale(1)', 200);
+            
+            if (!document.getElementById('cartPanel').classList.contains('open')) {
+                toggleCart();
             }
         }
 
-        async function sendMessage() {
-            const input = document.getElementById('userInput');
-            const chatBody = document.getElementById('chatBody');
-            const typingIndicator = document.getElementById('typingIndicator');
-            const userMsg = input.value.trim();
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            updateCartUI();
+        }
 
-            if (!userMsg) return;
-
-            addMessage(userMsg, 'user');
-            input.value = '';
+        function updateCartUI() {
+            const itemsContainer = document.getElementById('cartItems');
+            const counter = document.getElementById('cartCounter');
+            const totalLabel = document.getElementById('cartTotal');
             
-            typingIndicator.style.display = 'flex';
-            chatBody.scrollTop = chatBody.scrollHeight;
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p class="text-center text-pink-300 mt-10">Tu carrito está vacío 🌸</p>';
+                counter.innerText = '0';
+                totalLabel.innerText = 'Bs. 0';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            let totalQty = 0;
+
+            cart.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                totalQty += item.quantity;
+                html += `
+                    <div class="bg-pink-50 p-4 rounded-2xl flex justify-between items-center shadow-sm">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-pink-900">${item.name}</h4>
+                            <p class="text-sm text-pink-500">Bs. ${item.price} x ${item.quantity}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-pink-700">Bs. ${subtotal}</span>
+                            <button onclick="removeFromCart('${item.name}')" class="text-pink-300 hover:text-pink-600 ml-2">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            itemsContainer.innerHTML = html;
+            counter.innerText = totalQty;
+            totalLabel.innerText = `Bs. ${total}`;
+        }
+
+        function sendOrder() {
+            if (cart.length === 0) return;
+            
+            const phone = "59163537033";
+            let message = "¡Hola Estrella! ✨ Quiero realizar el siguiente pedido:\n\n";
+            let total = 0;
+
+            cart.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                message += `• *${item.name}* (x${item.quantity}) - Bs. ${subtotal}\n`;
+            });
+
+            message += `\n*TOTAL A PAGAR: Bs. ${total}*\n\n¿Me podrías confirmar la disponibilidad? 💖`;
+            
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // --- CHAT IA ---
+        function toggleChatWindow() {
+            const win = document.getElementById('chatWindow');
+            win.style.display = win.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        async function sendMessageIA() {
+            const input = document.getElementById('userInput');
+            const body = document.getElementById('chatBody');
+            const text = input.value.trim();
+            if(!text) return;
+
+            addMsg(text, 'user');
+            input.value = '';
 
             try {
-                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        contents: [{ parts: [{ text: `Eres Estrella, dueña de "Más que Tecnología" en Santa Cruz, Bolivia. Vendes accesorios tech aesthetic (fundas Bs. 90, cargadores Bs. 145, audífonos Bs. 210). Eres amable, usas muchos emojis y respondes de forma corta. Cliente pregunta: ${userMsg}` }] }]
+                        contents: [{ parts: [{ text }] }],
+                        systemInstruction: {
+                            parts: [{ text: "Eres Estrella de 'Más que Tecnología'. Eres amable, usas emojis y vendes accesorios en Bolivia. Si te preguntan por comprar, invita a usar el carrito de la web." }]
+                        }
                     })
                 });
-
-                const data = await response.json();
-                const botReply = data.candidates?.[0]?.content?.parts?.[0]?.text || "¡Perdón! ✨ ¿Me lo podrías repetir?";
-
-                setTimeout(() => {
-                    typingIndicator.style.display = 'none';
-                    addMessage(botReply, 'bot');
-                }, 800);
-
-            } catch (error) {
-                typingIndicator.style.display = 'none';
-                addMessage("¡Ups! Tuve un problemita técnico. Escríbeme a mi WhatsApp personal ✨", 'bot');
+                const data = await res.json();
+                addMsg(data.candidates?.[0]?.content?.parts?.[0]?.text || "Lo siento ✨", 'bot');
+            } catch(e) {
+                addMsg("Escríbeme por WhatsApp ✨", 'bot');
             }
         }
 
-        function addMessage(text, side) {
-            const chatBody = document.getElementById('chatBody');
-            const div = document.createElement('div');
-            div.className = `msg msg-${side}`;
-            div.innerText = text;
-            chatBody.appendChild(div);
-            chatBody.scrollTop = chatBody.scrollHeight;
-            chatHistory.push(`${side === 'user' ? 'Cliente' : 'Estrella'}: ${text}`);
+        function addMsg(t, s) {
+            const body = document.getElementById('chatBody');
+            const d = document.createElement('div');
+            d.className = `msg msg-${s}`;
+            d.innerText = t;
+            body.appendChild(d);
+            body.scrollTop = body.scrollHeight;
         }
 
-        function contactWhatsApp() {
-            const phone = "59163537033";
-            const summary = chatHistory.join('\n');
-            const text = `¡Hola Estrella! ✨ Estuve hablando con tu bot en la web y tengo algunas dudas. Aquí el resumen:\n\n${summary}`;
-            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
-        }
-
-        window.onload = createBubbles;
+        // Fondo de burbujas
+        window.onload = () => {
+            const container = document.getElementById('bubbles');
+            for (let i = 0; i < 15; i++) {
+                const b = document.createElement('div');
+                b.className = 'bubble';
+                b.style.width = b.style.height = Math.random() * 60 + 20 + 'px';
+                b.style.left = Math.random() * 100 + 'vw';
+                b.style.animationDuration = Math.random() * 10 + 5 + 's';
+                b.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(b);
+            }
+        };
     </script>
 </body>
 </html>

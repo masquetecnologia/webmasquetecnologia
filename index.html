@@ -15,6 +15,9 @@
             --accent-pink: #f9a8d4;
             --whatsapp-green: #25D366;
             --whatsapp-dark: #128C7E;
+            --facebook-blue: #1877F2;
+            --instagram-gradient: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            --tiktok-black: #010101;
         }
 
         body { 
@@ -57,6 +60,40 @@
             border: 2px solid rgba(255, 255, 255, 0.9);
             border-radius: 2.5rem;
         }
+
+        /* --- REDES SOCIALES FLOTANTES --- */
+        .social-sidebar {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1001;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1) translateX(5px);
+        }
+
+        .bg-facebook { background-color: var(--facebook-blue); }
+        .bg-instagram { background: var(--instagram-gradient); }
+        .bg-tiktok { background-color: var(--tiktok-black); }
 
         /* --- CHAT BOT INTELIGENTE --- */
         .chat-container {
@@ -226,6 +263,19 @@
 <body class="selection:bg-pink-200">
 
     <div class="bubble-container" id="bubbles"></div>
+
+    <!-- Redes Sociales Flotantes -->
+    <div class="social-sidebar">
+        <a href="https://facebook.com" target="_blank" class="social-icon bg-facebook" title="Facebook - Mas que Tecnología">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://instagram.com" target="_blank" class="social-icon bg-instagram" title="Instagram - Mas que Tecnología">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://tiktok.com" target="_blank" class="social-icon bg-tiktok" title="TikTok - Mas que Tecnología">
+            <i class="fab fa-tiktok"></i>
+        </a>
+    </div>
 
     <!-- Chat Bot Inteligente -->
     <div class="chat-container">
